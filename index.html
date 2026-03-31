@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Accordion Mockup</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-bg"></div>
+  <main class="wrapper">
+    <section class="step step--active" data-step="0">
+      <button class="step__header" type="button">
+        <span class="step__title">Параметры</span>
+        <span class="step__right">
+          <span class="step__chevron"></span>
+          <span class="step__check">✓</span>
+        </span>
+      </button>
+      <div class="step__body">
+        <div class="step__content"></div>
+        <div class="step__actions">
+          <button class="btn btn--ghost" type="button">Назад</button>
+          <button class="btn btn--primary js-confirm" type="button">Подтвердить</button>
+        </div>
+        <button class="step__edit" type="button">Редактировать</button>
+      </div>
+    </section>
+
+    <section class="step" data-step="1">
+      <button class="step__header" type="button">
+        <span class="step__title">Оплата</span>
+        <span class="step__right">
+          <span class="step__chevron"></span>
+          <span class="step__check">✓</span>
+        </span>
+      </button>
+      <div class="step__body">
+        <div class="step__content"></div>
+        <div class="step__actions">
+          <button class="btn btn--ghost" type="button">Назад</button>
+          <button class="btn btn--primary js-confirm" type="button">Подтвердить</button>
+        </div>
+        <button class="step__edit" type="button">Редактировать</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

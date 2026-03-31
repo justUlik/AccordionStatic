@@ -1,0 +1,173 @@
+:root {
+  --bg: #06070d;
+  --panel: rgba(35, 35, 39, 0.9);
+  --panel-border: rgba(255, 255, 255, 0.06);
+  --text: #f3f4f8;
+  --muted: rgba(243, 244, 248, 0.6);
+  --green: #00c389;
+  --green-dark: #03b47f;
+  --ghost: rgba(255, 255, 255, 0.12);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+.page-bg {
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(26% 42% at 20% 28%, rgba(0, 167, 120, 0.18), transparent 60%),
+    radial-gradient(24% 40% at 50% 20%, rgba(77, 88, 255, 0.15), transparent 60%),
+    linear-gradient(90deg, rgba(255,255,255,0.025) 0%, rgba(255,255,255,0) 12%, rgba(255,255,255,0.02) 25%, rgba(255,255,255,0) 36%, rgba(255,255,255,0.02) 50%, rgba(255,255,255,0) 63%, rgba(255,255,255,0.018) 75%, rgba(255,255,255,0) 100%),
+    var(--bg);
+  filter: saturate(110%);
+}
+
+.wrapper {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding: 84px 24px 80px;
+}
+
+.step {
+  width: 100%;
+  border-radius: 18px;
+  background: linear-gradient(180deg, rgba(41, 41, 46, 0.92), rgba(33, 33, 37, 0.92));
+  border: 1px solid var(--panel-border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  overflow: hidden;
+  transition: min-height 220ms ease, margin 220ms ease, background 220ms ease;
+}
+
+.step + .step { margin-top: 12px; }
+.step--collapsed .step__body { display: none; }
+.step--collapsed .step__header { min-height: 86px; }
+.step--active .step__header { min-height: 86px; }
+.step--active .step__body { display: block; }
+.step--completed .step__check { opacity: 1; transform: scale(1); }
+.step--collapsed .step__chevron { opacity: 1; transform: rotate(45deg); }
+.step--active .step__chevron { opacity: 1; transform: rotate(-135deg); }
+.step--completed.step--collapsed .step__edit,
+.step--completed.step--active .step__edit { display: inline-flex; }
+.step--completed.step--active .step__actions { display: none; }
+.step--completed.step--active .step__content { min-height: 178px; }
+
+.step__header {
+  width: 100%;
+  min-height: 86px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.step__title {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.step__right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.step__chevron {
+  width: 11px;
+  height: 11px;
+  border-right: 2px solid rgba(255,255,255,0.62);
+  border-bottom: 2px solid rgba(255,255,255,0.62);
+  transform: rotate(45deg);
+  transition: transform 220ms ease, opacity 220ms ease;
+  opacity: 0;
+}
+
+.step__check {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #07110d;
+  font-size: 16px;
+  font-weight: 800;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+
+.step__body {
+  padding: 0 24px 24px;
+}
+
+.step__content {
+  min-height: 235px;
+}
+
+.step__actions {
+  display: flex;
+  gap: 10px;
+  padding-top: 8px;
+}
+
+.btn {
+  height: 40px;
+  border: 0;
+  border-radius: 13px;
+  padding: 0 28px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn--ghost {
+  background: var(--ghost);
+  color: var(--text);
+}
+
+.btn--primary {
+  background: var(--green);
+  color: white;
+}
+
+.btn--primary:hover { background: var(--green-dark); }
+
+.step__edit {
+  display: none;
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--green);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 820px) {
+  .wrapper { padding-top: 48px; }
+}
+
+@media (max-width: 640px) {
+  .wrapper { padding: 24px 16px 48px; }
+  .step__header { padding: 0 18px; }
+  .step__body { padding: 0 18px 18px; }
+  .step__content { min-height: 180px; }
+  .step--completed.step--active .step__content { min-height: 120px; }
+}
